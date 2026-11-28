@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Сосновка 98: Тени в бетоне</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ЭКРАН 1: ВЫБОР ГЛАВЫ -->
+        <section id="screen-chapters" class="screen active">
+            <header class="menu-header">
+                <div class="badge-90s">VHS // ИЮЛЬ 1998</div>
+                <h1>СОСНОВКА</h1>
+                <p class="subtitle">Интерактивный мистический триллер</p>
+            </header>
+
+            <div class="chapters-grid">
+                <div class="chapter-card" onclick="selectChapter(1)">
+                    <div class="img-slot" data-hint="images/chapters/ch1.jpg">
+                        <img src="images/chapters/ch1.jpg" alt="Глава 1" onerror="handleImgError(this)">
+                    </div>
+                    <div class="card-body">
+                        <span class="status open">ДОСТУПНО</span>
+                        <h2>Глава 1: Золотое лето</h2>
+                        <p>Поездка к бабушке на каникулы, старые друзья, речка и первые пугающие странности за соседским забором.</p>
+                    </div>
+                </div>
+
+                <div class="chapter-card locked">
+                    <div class="img-slot" data-hint="images/chapters/ch2.jpg">
+                        <img src="images/chapters/ch2.jpg" alt="Глава 2" onerror="handleImgError(this)">
+                        <div class="lock-overlay">🔒 В РАЗРАБОТКЕ</div>
+                    </div>
+                    <div class="card-body">
+                        <span class="status closed">СКОРО</span>
+                        <h2>Глава 2: Бетонный зов</h2>
+                        <p>Тайна старого бункера в чаще леса и правда о том, что принес с собой прошлогодний метеорит.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 2: ВЫБОР ПЕРСОНАЖА -->
+        <section id="screen-heroes" class="screen">
+            <header class="menu-header">
+                <button class="btn-back" onclick="showScreen('screen-chapters')">← Назад к главам</button>
+                <h2>Кто ты этим летом?</h2>
+                <p class="subtitle">Твой характер определяет стартовые бонусы к броскам кубика d20</p>
+            </header>
+
+            <div class="heroes-grid" id="heroes-list">
+                <!-- Карточки героев генерируются через engine.js -->
+            </div>
+        </section>
+
+        <!-- ЭКРАН 3: ИГРОВОЙ ЧАТ -->
+        <section id="screen-game" class="screen">
+            <!-- Верхняя панель статуса -->
+            <div class="hud">
+                <div class="hud-top">
+                    <div class="stat-pill hp">❤️ <span id="stat-hp">100</span></div>
+                    <div class="stat-pill sanity">🧠 <span id="stat-sanity">100</span></div>
+                    <div class="stat-pill threat">👁️ Угроза: <span id="stat-threat">1</span>/4</div>
+                    <button id="btn-sound" class="btn-hud" onclick="toggleSound()">🔊</button>
+                    <button class="btn-hud" onclick="toggleModal('modal-stats')">🎒 Герой</button>
+                </div>
+            </div>
+
+            <!-- Лента сообщений и картинок -->
+            <div id="chat-feed" class="chat-feed"></div>
+
+            <!-- Зона выбора действий -->
+            <div id="choices-panel" class="choices-panel"></div>
+        </section>
+
+        <!-- МОДАЛЬНОЕ ОКНО: ХАРАКТЕРИСТИКИ И ИНВЕНТАРЬ -->
+        <div id="modal-stats" class="modal hidden" onclick="closeModalOutside(event, 'modal-stats')">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="hero-title-modal">Лист персонажа</h3>
+                    <button onclick="toggleModal('modal-stats')">✕</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box">💪 Сила: <strong id="val-str">0</strong></div>
+                    <div class="stat-box">🏃 Ловкость: <strong id="val-agi">0</strong></div>
+                    <div class="stat-box">🔍 Внимательность: <strong id="val-per">0</strong></div>
+                    <div class="stat-box">🗣️ Харизма: <strong id="val-cha">0</strong></div>
+                </div>
+                <h4>Карманы (одноразовые бонусы к кубику):</h4>
+                <div id="inventory-list" class="inventory-list">
+                    <p class="empty-inv">В карманах пока пусто...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- МОДАЛЬНОЕ ОКНО: БРОСОК КУБИКА С ВЫБОРОМ ПРЕДМЕТА -->
+        <div id="modal-dice" class="modal hidden">
+            <div class="modal-content dice-modal">
+                <h3 id="dice-title">Проверка навыка</h3>
+                <p id="dice-desc">Сложность броска: 10</p>
+                <div id="dice-item-select" class="dice-items"></div>
+                <div id="dice-animation" class="dice-box">🎲</div>
+                <div id="dice-result-text" class="dice-result"></div>
+                <button id="btn-roll-confirm" class="btn-primary">Бросить кубик d20</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="story.js"></script>
+    <script src="engine.js"></script>
+</body>
+</html>
