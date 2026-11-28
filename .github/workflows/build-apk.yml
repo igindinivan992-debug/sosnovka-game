@@ -26,13 +26,16 @@ jobs:
 
       - name: Install Cordova and Prepare Project
         run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          convert icon-512.png -resize 512x512! PNG32:/tmp/valid-icon.png
           npm install -g cordova
           mkdir -p /tmp/app/www
-          cp index.html style.css engine.js story.js icon-512.png /tmp/app/www/
+          cp index.html style.css engine.js story.js /tmp/app/www/
+          cp /tmp/valid-icon.png /tmp/app/www/icon-512.png
           cp -r images /tmp/app/www/
           if [ -d "sounds" ]; then cp -r sounds /tmp/app/www/; fi
           cp config.xml /tmp/app/
-          cp icon-512.png /tmp/app/
+          cp /tmp/valid-icon.png /tmp/app/icon-512.png
           cd /tmp/app
           cordova platform add android
 
