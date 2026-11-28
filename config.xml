@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="ru.igindin.sosnovka98" version="1.0.0" xmlns="http://w3.org" xmlns:cdv="http://apache.org">
+    <name>Сосновка 98</name>
+    <description>Интерактивный мистический триллер в стиле 90-х</description>
+    <author email="dev@sosnovka.ru">Ivan Igindin</author>
+    <content src="index.html" />
+    <access origin="*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <preference name="Orientation" value="portrait" />
+    <preference name="MediaPlaybackRequiresUserAction" value="false" />
+    <platform name="android">
+        <icon src="icon-512.png" />
+    </platform>
+</widget>
