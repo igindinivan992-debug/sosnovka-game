@@ -25,7 +25,7 @@ const HEROES = [
 const STORY = {
     // === АКТ 1: ЗОЛОТОЕ ЛЕТО ===
     "start": {
-        image: "images/scenes/bus_arrival.jpg", speaker: "Рассказчик",
+        image: "images/scenes/bus_arrival.jpg", bgm: "bgm_summer.mp3", speaker: "Рассказчик",
         text: "Июль 1998 года. Старый «ЛиАЗ» рычит на ухабах грунтовки, поднимая шлейф пыли. Ты приехал на месяц в деревню Сосновка к бабушке Вале.\n\nДвери шипят, ты спрыгиваешь на обочину. Пахнет полынью и свежим хлебом. У калитки тебя уже ждет бабушка в выцветшем ситцевом платье.",
         choices: [
             { text: "Бросить сумку и крепко обнять бабушку", next: "hug_babushka" },
@@ -70,7 +70,7 @@ const STORY = {
         choices: [{ text: "Выглянуть в окно", next: "friends_arrive" }]
     },
     "zina_wave": {
-        speaker: "Рассказчик", sanity: -5,
+        speaker: "Рассказчик", sfx: "scare.mp3", sanity: -5,
         text: "Тетя Зина секунду стоит как истукан, а затем дергаными рывками — словно сломанная кукла — поднимает руку в ответ. Её губы растягиваются в широкую улыбку, но глаза остаются пустыми. Тебе становится жутко.",
         choices: [{ text: "Отойти от окна и выйти на крыльцо", next: "friends_arrive" }]
     },
@@ -150,7 +150,7 @@ choices: [{ text: "Собрать вещи и поехать в деревню",
 },
 // === АКТ 2: ШЁПОТ В ТЕМНОТЕ ===
 "act2_start": {
-image: "images/scenes/sunset_village.jpg", speaker: "Рассказчик", threatLevel: 2,
+image: "images/scenes/sunset_village.jpg", bgm: "bgm_horror.mp3", speaker: "Рассказчик", threatLevel: 2,
 text: "=== АКТ 2: ШЁПОТ В ТЕМНОТЕ ===\n\nВ Сосновке стоит ватная тишина — ни одна собака не лает. У твоей калитки стоит тетя Зина с трехлитровой банкой. Бабушка на крыльце боится спуститься.",
 choices: [
 { text: "Подойти к тете Зине и спросить, что ей нужно", next: "zina_milk_scene" },
@@ -209,7 +209,7 @@ text: "Ты вырываешься, но Рыба успевает больно 
 choices: [{ text: "Зайти в бабушкин двор", next: "cellar_concrete_scene" }]
 },
 "cellar_concrete_scene": {
-image: "images/scenes/concrete_cellar.jpg", speaker: "Рассказчик", sanity: -15, setFlag: { saw_concrete: true },
+image: "images/scenes/concrete_cellar.jpg", sfx: "scare.mp3", speaker: "Рассказчик", sanity: -15, setFlag: { saw_concrete: true },
 text: "Во дворе темно, но из приоткрытой двери бетонного погреба падает свет лампочки и слышен ритмичный скребущий звук.\n\nТы спускаешься по ступенькам и замираешь. В углу, прижавшись лицом к голой серой бетонной стене, на коленях стоит бабушка Валя и медленно, с жутким скрежетом лижет шершавый бетон. Увидев тебя, она дергается и буднично говорит:\n«Побелка осыпалась... проверяю, не отсырело ли. Иди спать, внучек».",
 choices: [{ text: "Молча подняться в комнату и лечь в кровать", next: "night_roof_scene" }]
 },
@@ -337,7 +337,7 @@ choices: [{ text: "Выбежать к друзьям (Переход к Акт�
         choices: [{ text: "Выбить входную дверь и бежать к гаражу лесника!", next: "finale_escape_prep" }]
     },
     "mimic_trap_hair": {
-        image: "images/scenes/concrete_drag.jpg", speaker: "Подменыш", avatar: "images/avatars/babushka.jpg", hp: -15, sanity: -15,
+        image: "images/scenes/concrete_drag.jpg", sfx: "scare.mp3", speaker: "Подменыш", avatar: "images/avatars/babushka.jpg", hp: -15, sanity: -15,
         text: "Ты делаешь шаг к столу — и её рука молниеносно вцепляется тебе в волосы! С железной силой она волочет тебя через прихожую в тот самый бетонный погреб!\n\n«Пора... стать... семьей...» — шипит она. Дверь в дом снаружи уже подпирают другие тени, а твое лицо в полуметре от пульсирующей бетонной стены!",
         choices: [
             { text: "Вырваться силой или ударить предметом из кармана!", check: { stat: "str", diff: 14, success: "drag_escape_self", fail: "drag_escape_help" } },
@@ -366,7 +366,7 @@ choices: [{ text: "Выбежать к друзьям (Переход к Акт�
         ]
     },
     "ending_good_escape": {
-        image: "images/scenes/highway_mirror.jpg", speaker: "Рассказчик",
+        image: "images/scenes/highway_mirror.jpg", sfx: "uaz.mp3", speaker: "Рассказчик",
         text: "=== ФИНАЛ ЭПИЗОДА 1: ПРОРЫВ НА ТРАССУ ===\n\nМотор ревет, «УАЗик» сбивает ворота и вылетает на дорогу к трассе! Вы все внутри — ты, Коля и Лена.\n\nВ заднем стекле видны десятки неподвижных силуэтов на границе деревни. Вы спаслись, но настоящая бабушка Валя и отец Лены всё еще там, в бетонном плену Сосновки...\n\n[ПОЗДРАВЛЯЕМ! ЭПИЗОД 1 ПОЛНОСТЬЮ ПРОЙДЕН]",
         choices: [{ text: "🔄 Пройти Эпизод 1 заново", next: "start" }]
     },
