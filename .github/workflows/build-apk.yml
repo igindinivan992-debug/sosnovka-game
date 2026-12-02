@@ -38,6 +38,7 @@ jobs:
           cp /tmp/valid-icon.png /tmp/app/icon-512.png
           cd /tmp/app
           cordova platform add android
+          cordova plugin add cordova-plugin-vibration
 
       - name: Generate Keystore and Build Release APK
         run: |
